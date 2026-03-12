@@ -1,0 +1,35 @@
+{
+  "nodes": [
+    {
+      "id": "node-input",
+      "type": "input",
+      "label": "User Input",
+      "config": {
+        "text": "What is the capital of France?"
+      }
+    },
+    {
+      "id": "node-llm",
+      "type": "llm-prompt",
+      "label": "LLM Response",
+      "config": {
+        "prompt": "Answer this question clearly and concisely: {{text}}",
+        "model": "llama3.2",
+        "system": "You are a helpful assistant. Be concise.",
+        "temperature": 0.7
+      }
+    },
+    {
+      "id": "node-output",
+      "type": "output",
+      "label": "Final Output",
+      "config": {
+        "label": "answer"
+      }
+    }
+  ],
+  "edges": [
+    { "id": "edge-1", "source": "node-input", "target": "node-llm" },
+    { "id": "edge-2", "source": "node-llm",   "target": "node-output" }
+  ]
+}
